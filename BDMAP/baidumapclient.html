@@ -1,0 +1,33 @@
+﻿<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport"
+        content="initial-scale=1.0, user-scalable=no"/>
+  <title>普通卫星地图模式</title>
+  <style>
+    html,body,#allmap {width:100%;height:100%;margin:0;}
+  </style>
+  <script src="https://api.map.baidu.com/api?type=webgl&v=1.0&ak=GWK9Z95hVymCJibl15koGr4DFAlnvnq8
+"></script>
+  <script src="qrc:/BDMAP/qwebchannel.js" defer></script>
+  <script src="qrc:/BDMAP/bdmap.state.js" defer></script>
+  <script src="qrc:/BDMAP/bdmap.utils.js" defer></script>
+  <script src="qrc:/BDMAP/bdmap.overlays.js" defer></script>
+  <script src="qrc:/BDMAP/bdmap.tools.js" defer></script>
+  <script src="qrc:/BDMAP/bdmap.handlers.js" defer></script>
+  <script src="qrc:/BDMAP/bdmap.init.js" defer></script>
+</head>
+<body>
+  <div id="allmap"></div>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', function(){
+      if (window.BDMAP && BDMAP.init) {
+        BDMAP.init.initMap();
+        if (window.qt && qt.webChannelTransport) { BDMAP.init.initChannel(); }
+      }
+    });
+  </script>
+</body>
+</html>

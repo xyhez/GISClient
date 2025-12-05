@@ -1,0 +1,8 @@
+<RCC>
+    <qresource prefix="/image">
+        <file>images/appicon.png</file>
+        <file>images/appicon.jpg</file>
+        <file>images/net_connect.png</file>
+        <file>images/net_disconnect.png</file>
+    </qresource>
+</RCC>

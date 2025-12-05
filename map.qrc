@@ -1,0 +1,12 @@
+<RCC>
+    <qresource prefix="/">
+        <file>BDMAP/baidumapclient.html</file>
+        <file>BDMAP/bdmap.handlers.js</file>
+        <file>BDMAP/bdmap.init.js</file>
+        <file>BDMAP/bdmap.overlays.js</file>
+        <file>BDMAP/bdmap.state.js</file>
+        <file>BDMAP/bdmap.tools.js</file>
+        <file>BDMAP/bdmap.utils.js</file>
+        <file>BDMAP/qwebchannel.js</file>
+    </qresource>
+</RCC>

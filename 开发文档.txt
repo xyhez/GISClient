@@ -1,0 +1,343 @@
+﻿续写矩形，需要四个角进行定位，有点麻烦，但是也只能这样了
+
+现在已经可以绘制矩形了，多边形也可以绘制，下一步尝试删除指定的矩形
+大概思路-给每个矩形一个编号（在js上进行分配，绘制之后把矩形的信息发送给qt，然后进行数据展示和删除）
+删除有两种思路
+    1-根据编号删除指定矩形，在qt上选择，在js上操作
+    2-使用鼠标获取矩形内的点坐标，判断点坐标在哪个矩形内，则删除那个矩形
+
+现在是删除不了单点，怀疑是因为浏览器接收到的数据不对
+同步删除数据-单点
+
+现在最基础的功能实现的差不多了，开始慢慢的开发服务器，难以下手
+
+还需要做的功能：
+    登录-注册（完成）
+    导航（根据坐标点）
+    数据输出（标记物信息）（完成）
+    服务器（完成）
+
+    (登陆地图预加载）估计要深入了解QWebEngine
+
+要逐步开发网络相关的模块了，把之前和网络相关的模块丰富一下
+
+客户端网络模块：
+    因为要多个模块共用网络模块，因此要考虑这个框架的问题---使用智能指针已解决
+
+9.26程序崩溃记录
+    先是使用了独占指针，在连接信号槽的时候独占指针不能直接用，只能使用.get()方法把
+
+
+还需做的功能
+    导出point/rect数据（完成）
+    3度带/6度带转换
+    服务器开发（完成）
+    MYSQL操作（完成）
+    JSON消息格式（完成）
+
+每个平台之间的数据格式都要统一才好，想好都需要那些字段，
+总结一下，什么情况下需要什么字段，只传送那些字段，可以节省内存
+
+1.登录时发送用户名和验证码进行验证（完成）
+2.登录之后给服务器发送用户名（完成）
+3.绘制point/rect之后将数据上传到服务器（完成）
+4.删除point/rect之后将数据上传到服务器（完成）
+5.修改设置之后将数据上传到服务器
+6.注册之后将信息上传到服务器，桌面管理端对客户端分配授权码
+
+
+登录检验问题-如何处理返回的检测结果
+流程：客户端发送登录报文->服务器收到解析报文->给客户端发送检验结果->客户端解析收到的检测结果
+->如果是CheckResult::OK ->发送信号通知->接收到信号后MainWindow->show,login->hide
+
+
+id同步问题(删除时需要id)
+每个用户的point和rect的id的生成方和跟随方怎么定？
+客户端数据表的id是浏览器返回给客户端的，
+在初始化阶段，服务器把数据发送给客户端，客户端不做处理，把数据发送给浏览器，浏览器绘制之后把数据发送给客户端进行展示，
+
+id问题的解决办法:
+    客户端先将数据发送给服务器，服务器生成id并且入库，服务器再将数据发送给客户端将这条数据发送给网页进行显示
+
+代码重构:
+    原先的代码结构:
+        客户端生成Point/Rect数据
+        将数据发给网页进行绘制，绘制完成之后将数据发送给客户端，客户端进行回显并且将数据发送给服务器入库
+
+    要改的代码结构:
+        客户端定位生成Point/Rect数据
+        将数据发送给服务器入库，入库之后服务器将代表好的数据发送给客户端，客户端发送给网页，网页进行绘制，绘制之后发送给客户端进行回显
+
+
+到目前为止客户端总算开发的差不多了，还有一些点没有开发完毕，在以下列表中。之后还要开发管理端，有了客户端的牵扯之鉴，可以加快开发速度。
+    授权码时间验证（完成）
+    用户设置（能设置什么？）
+        用户名
+        密码
+        电话号
+        公司
+        邮箱
+
+
+    唯一PC登录---检测用户当前状态（完成）
+        使用一个map<username,sessionptr>
+        sessionptr->send->json({
+            {"type","pleaseExit"}
+        });
+
+
+接口文档(JSON消息格式):
+发送登录请求:（完成）
+    type:checkLogin
+    username:
+    pw:
+    authcode:
+接收登录请求结果:（完成）
+    type:LoginResult
+    CheckResult:
+发送注册请求：（完成）
+    type:checkRegister
+    username:
+    pw:
+    phnum:
+    company:
+    email:
+接收注册请求结果:（完成）
+    type:RegisterResult
+    RegisterResult:
+登录之后接收历史数据:（完成）
+    type:historyPointData
+    id:
+    lon:
+    lat:
+    remark:
+
+    type:historyRectData
+    id:
+    swlon:
+    swlat:
+    nelon:
+    nelat:
+    remark:
+
+客户端发送给服务器的point:（完成）
+    type:addPoint
+    username:
+    lon:
+    lat:
+    remark:
+服务器保存point数据之后回传的数据:（完成）
+    type:addPointResult
+    id:
+    username:
+    lon:
+    lat:
+    remark:
+    addPointResult:OK/ERROR
+客户端发送给网页的point数据:（完成）
+    type:addPoint
+    id:
+    username:
+    lon:
+    lat:
+    remark:
+
+客户端发送给服务器的rect:（完成）
+    type:addRect
+    username:
+    swlon:
+    swlat:
+    nelon:
+    nelat:
+    remark:
+服务器保存rect数据之后回传给客户端的数据:（完成）
+    type:addRectResult
+    id:
+    username:
+    swlon:
+    swlat:
+    nelon:
+    nelat:
+    remark:
+    addRectResult:OK/ERROR
+客户端发送给网页的Rect:（完成）
+    type:addRect
+    id:
+    username:
+    swlon:
+    swlat:
+    nelon:
+    nelat:
+    remark:
+
+修改用户信息
+    type:updataUserData
+    oldusername:
+    newusername:
+    newpw:
+    newphonenum:
+    newcompany:
+    newemail:
+
+
+
+Mysql数据库:
+GIS数据库:
+    User表:
+        username                用户名 主键
+        pw                      密码   非空
+        phnum                   手机号
+        company                 公司
+        email                   邮箱
+        authcode                授权码 外键
+        status                  状态
+        authcodestatus          授权状态
+        authcode_deadline       授权码到期时间
+        current_location        当前位置
+
+    Point表
+        id          编号
+        lon         经度
+        lat         纬度
+        remark      备注
+        username    所属用户
+        creation_date 创建时间
+        location    地点
+
+    Rect表
+        id          编号
+        lon1        经度1
+        lat1        纬度1
+        lon2        经度2
+        lat2        纬度2
+        remark      备注
+        username    所属用户
+        creation_date 创建时间
+        location    地点
+
+    Manager表
+        managername 管理员名
+        pw          管理员名
+
+文件导出/入:
+    文件导出的数据类型:
+        point:
+        坐标系 经度 纬度 备注 point
+        rect:
+        坐标系 西北经度 西北纬度 东南经度 东南纬度 备注 rect
+
+客户端设置模块:
+    用户名
+    密码
+    电话号码
+    公司
+    email
+
+
+
+
+
+
+数据管理端:
+    数据库:
+        Manager:
+            username
+            pw
+            status
+
+
+    接口文档:
+        发送登录请求:
+            type:checkLogin
+            username:
+            pw:
+            authcode:
+        接收登录请求结果:
+            type:LoginResult
+            CheckResult:
+        发送注册请求：
+            type:checkRegister
+            username:
+            pw:
+            phnum:
+            company:
+            email:
+        接收注册请求结果:
+            type:RegisterResult
+            RegisterResult:
+        登录之后接收历史数据:
+            type:historyPointData
+            id:
+            username:
+            lon:
+            lat:
+            remark:
+
+            type:historyRectData
+            id:
+            username:
+            swlon:
+            swlat:
+            nelon:
+            nelat:
+            remark:
+
+数据管理端功能：
+    登录检验
+    注册检验
+    获取point/rect数据
+    获取所用User数据
+    当数据库更新后及时更新数据
+        方法：共享内存？管道？。。。
+    管理用户
+        增
+        删
+        改
+        查
+    管理用户授权码->加时等
+
+
+数据管理端数据显示出现了问题，有两种方案：
+    将point/rect总和到一起，在一个表中显示
+    单独分表显示point和rect（完成）
+
+用户详情管理
+授权码页
+设置页
+数据更新
+    拉poll，管理端定时去问
+        数据管理服务器写一个定时器每隔n秒拉取数据库中所有的数据（简单）
+        当客户端更新数据之后，将post共享内存、信号量。客户端定时向服务器请求最新数据，当有新数据时release共享内存、信号量,将新数据发送给数据管理端。
+    推push，数据库/服务器告诉管理端
+        当客户端更新数据之后，通知客户端服务器，客户端服务器通知数据管理端服务器，服务器遍历所有的在线用户，推送消息，但是在线用户不一定真的在线，有可能失败
+
+    目前是点击按钮进行更新，先就这样吧
+
+折线图/饼图的数据更新，也可以把这个功能加到刷新按钮里面
+用户详情的管理
+    可以修改用户密码和其他信息，最重要的是授权码的管理
+    不可以修改用户名
+
+客户端和管理端都可做一个回收站（本地数据库），将之前操作过的所有信息都保存下来，操作失误后可以恢复数据
+有了本地数据库还可以做自动登录和记住密码
+
+自动登录已经有了，还差回收站
+
+将获取到的数据库中的信息交给回收站
+
+deleteRect(st_rect);
+
+
+location的删除语句因为事务问题无法提交
+
+今天又发现一个小问题，生成的Point和Rect的date属性应该在客户端获取，不应该在数据库生成
+解决这个问题要从生成Point/Rect开始
+
+回收站已写完
+
+坐标转换==>3度带6度带转换为经纬度坐标
+导入文件缺少坐标转化，需要全部转换成BD-09
+
+
+
+

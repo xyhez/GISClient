@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8"/>
+    <title>天地图</title>
+    <script src="https://api.tianditu.gov.cn/api?v=4.0&tk=36058a85dbd3e79aa106a1e3dd934d23"></script>
+    <script src="qwebchannel.js"></script>
+	<script src="https://api.tianditu.gov.cn/map/controls/OverviewMap.js"></script>
+	
+
+    <style>
+        html,body,#mapDiv{margin:0;padding:0;width:100%;height:100%;}
+    </style>
+</head>
+
+<body>
+<div id="mapDiv"></div>
+
+<script>
+    let map, curMarker, curRect;
+    var scale;  // 比例尺
+    var miniMap;
+	var menu;  // 右键菜单
+	var item;
+	
+	function addtxtMenuItem(){
+		menu = new T.ContextMenu({width: 140});
+		var txtMenuItem = [
+		                {
+		                    text: '放大',
+		                    callback: function () {
+		                        map.zoomIn()
+		                    }
+		                },
+		                {
+		                    text: '缩小',
+		                    callback: function () {
+		                        map.zoomOut()
+		                    }
+		                },
+		                {
+		                    text: '放置到最大级',
+		                    callback: function () {
+		                        map.setZoom(18)
+		                    }
+		                },
+		                {
+		                    text: '查看全国',
+		                    callback: function () {
+		                        map.setZoom(4)
+		                    }
+		                },
+		                {
+		                    text: '获得右键点击处坐标',
+		                    isDisable: false,
+		                    callback: function (lnglat) {
+								var lng = lnglat.getLng();
+								var lat = lnglat.getLat();
+		                        alert(lng + "," + lat);
+		                    },
+							
+							
+		                }
+		            ];
+		            
+		            for (var i = 0; i < txtMenuItem.length; i++) {
+		
+		                //添加菜单项
+		                item = new T.MenuItem(txtMenuItem[i].text, txtMenuItem[i].callback);
+		                // item.disable();
+		                menu.addItem(item);
+		                if (i == 1 || i == 3) {
+		                    //添加分割线
+		                    menu.addSeparator();
+		                }
+		            }
+		            map.addContextMenu(menu);
+	}
+	
+
+    function initMap() {
+        const imgUrl = "https://t0.tianditu.gov.cn/img_w/wmts?SERVICE=WMTS&REQUEST=GetTile&VERSION=1.0.0&LAYER=img&STYLE=default&TILEMATRIXSET=w&FORMAT=tiles&TILEMATRIX={z}&TILEROW={y}&TILECOL={x}&tk=36058a85dbd3e79aa106a1e3dd934d23";
+        map = new T.Map("mapDiv", {layers:[new T.TileLayer(imgUrl)]});
+        map.centerAndZoom(new T.LngLat(116.40969, 39.89945), 12);
+        map.enableScrollWheelZoom();
+
+        // 比例尺
+        scale = new T.Control.Scale();
+        map.addControl(scale);  //添加比例尺
+		
+		addtxtMenuItem();
+		map.removeItem(menu);
+		
+
+    }
+
+    function handleFromQt(jsonMsg) {
+        if (curMarker) { map.removeOverLay(curMarker); curMarker = null; }
+        if (curRect)   { map.removeOverLay(curRect);   curRect   = null; }
+
+        if (jsonMsg.type === "single_point") {
+            const point = new T.LngLat(jsonMsg.lng, jsonMsg.lat);
+            curMarker = new T.Marker(point);
+            map.addOverLay(curMarker);
+            map.panTo(point);
+        } else if (jsonMsg.type === "rect") {
+            const sw = new T.LngLat(jsonMsg.sw.lng, jsonMsg.sw.lat);
+            const ne = new T.LngLat(jsonMsg.ne.lng, jsonMsg.ne.lat);
+            const bounds = new T.LngLatBounds(sw, ne);
+            curRect = new T.Rectangle(bounds);
+            map.addOverLay(curRect);
+            map.panTo(bounds.getCenter());
+        } else if (jsonMsg.type === "movetocentor") {
+            map.centerAndZoom(new T.LngLat(jsonMsg.lng, jsonMsg.lat), 18);
+        } else if (jsonMsg.type === "enableDrag") {
+            map.enableDrag();
+        } else if (jsonMsg.type === "disableDrag") {
+            map.disableDrag();
+        } else if (jsonMsg.type === "enableDoubleClickZoom") {
+            map.enableDoubleClickZoom();
+        } else if (jsonMsg.type === "disableDoubleClickZoom") {
+            map.disableDoubleClickZoom();
+        } else if (jsonMsg.type === "enableScrollWheelZoom") {
+            map.enableScrollWheelZoom();
+        } else if (jsonMsg.type === "disableScrollWheelZoom") {
+            map.disableScrollWheelZoom();
+        } else if (jsonMsg.type === "enableInertia") {
+            map.enableInertia();
+        } else if (jsonMsg.type === "disableInertia") {
+            map.disableInertia();
+        } else if (jsonMsg.type === "enableKeyboard") {
+            map.enableKeyboard();
+        } else if (jsonMsg.type === "disableKeyboard") {
+            map.disableKeyboard();
+        } else if (jsonMsg.type === "enablescale") {
+            map.addControl(scale);
+        } else if (jsonMsg.type === "disablescale") {
+            map.removeControl(scale);
+        } else if(jsonMsg.type === "enablecontextmenu"){
+			map.addContextMenu(menu);
+		} else if(jsonMsg.type === "disablecontextmenu"){
+			// map.
+		} else if(jsonMsg.type === "enableContinuousZoom"){
+			map.enableContinuousZoom();
+		} else if(jsonMsg.type === "disableContinuousZoom"){
+			map.disableContinuousZoom();
+		}
+    }
+
+    initMap();
+    new QWebChannel(qt.webChannelTransport, ch => {
+        window.bridge = ch.objects.bridge;
+        bridge.toWeb.connect(handleFromQt);
+        bridge.fromWeb("HTML 已加载完成");
+    });
+</script>
+</body>
+</html>
