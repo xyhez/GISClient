@@ -48,6 +48,11 @@ void doc::showPointData(int id, double lng, double lat, QString remark) {
     ui->label->setText(pointData);
 }
 
+void doc::showPointData(QString message) {
+    this->setWindowTitle("Point数据");
+    ui->label->setText(message);
+}
+
 // 显示Rect详细信息
 void doc::showRectData(int id, double swlng, double swlat, double nelng, double nelat, QString remark) {
     this->setWindowTitle("Rect数据");
@@ -58,4 +63,9 @@ void doc::showRectData(int id, double swlng, double swlat, double nelng, double 
                         + "\n东南纬度：" + QString::number(nelat)
                         +"\n备注：" + remark;
     ui->label->setText(pointData);
+}
+
+void doc::showRectData(QString message) {
+    this->setWindowTitle("Rect数据");
+    ui->label->setText(message);
 }

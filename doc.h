@@ -23,8 +23,12 @@ public:
     // 显示Point详细数据
     void showPointData(int, double, double, QString);
 
+    void showPointData(QString);
+
     // 显示Rect详细数据
     void showRectData(int, double, double, double, double, QString);
+
+    void showRectData(QString);
 
     // 显示Rect详细数据
     void showRectData();

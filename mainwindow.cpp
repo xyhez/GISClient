@@ -13,12 +13,12 @@ MainWindow::MainWindow(QWidget *parent)
     , m_login(new login(m_network,m_locationBD))
     , m_doc(new doc)
     , m_RecycleBin(new RecycleBin)
+    , m_parsefile(new ParseFile(m_network))
 
 {
     ui->setupUi(this);
     this->setWindowTitle("井场勘查信息化平台-V1.0");
-    // ui->tabWidget->tabBar()->hide();   // 或者 ->setVisible(false);
-    ui->widget->hide();
+    ui->tabWidget->tabBar()->hide();   // 或者 ->setVisible(false);
 
     // {
     //     this->setWindowFlags(Qt::FramelessWindowHint);  // 隐藏顶部
@@ -30,7 +30,7 @@ MainWindow::MainWindow(QWidget *parent)
     //         );
         ui->centralwidget->setGeometry(0, 0, this->width(), this->height());
     // }
-    // ui->func_widget->hide();
+    ui->func_widget->hide();
 
     // 创建信号槽
     createconnect();
@@ -50,6 +50,7 @@ MainWindow::MainWindow(QWidget *parent)
 
     // 从本地数据库读取数据
     // m_locationBD->readAll();
+    ui->tabWidget->setCurrentWidget(ui->tab_3);
 }
 
 MainWindow::~MainWindow()
@@ -72,113 +73,8 @@ MainWindow::~MainWindow()
 
 void MainWindow::setWidgetStyle()
 {
-
-    // app_icon 软件图标
-    QPixmap pixmap1(":/image/images/appicon.jpg"); // 资源路径
-    QPixmap scaledPixmap1 = pixmap1.scaled(
-        ui->label_icon->size(),       // 目标大小
-        Qt::KeepAspectRatio,      // 保持纵横比
-        Qt::SmoothTransformation  // 平滑缩放（高质量）
-        );
-    ui->label_icon->setPixmap(scaledPixmap1);
-
-    // net_status网络状态
-    QPixmap pixmap2(":/image/images/net_disconnect.png"); // 资源路径
-    QPixmap scaledPixmap2 = pixmap2.scaled(
-        ui->net_status->size(),       // 目标大小
-        Qt::KeepAspectRatio,      // 保持纵横比
-        Qt::SmoothTransformation  // 平滑缩放（高质量）
-        );
-    ui->net_status->setPixmap(scaledPixmap2);
-
-    // tableWidget样式
-    QString tableWidgetStyle = R"(
-        QTableWidget {
-        gridline-color: #e0e0e0;
-        selection-background-color: #bde0fe;
-        selection-color: #000000;
-        alternate-background-color: #f8f9fa;
-        background-color: #ffffff;
-        border: 1px solid #e0e0e0;
-        border-radius: 8px;
-        outline: none; /* 去掉焦点边框 */
-    }
-
-    QHeaderView::section {
-        background-color: #4f6c8b;
-        color: white;
-        padding: 12px 8px;
-        border: none;
-        border-right: 1px solid #6b8cb0;
-        border-bottom: 2px solid #3a546f;
-        font-weight: bold;
-        font-size: 14px;
-    }
-
-    QHeaderView::section:first {
-        border-top-left-radius: 7px;
-    }
-
-    QHeaderView::section:last {
-        border-top-right-radius: 7px;
-        border-right: none;
-    }
-
-    QTableWidget::item {
-        padding: 12px 8px;
-        border-bottom: 1px solid #f0f0f0;
-        border-right: 1px solid #f0f0f0;
-    }
-
-    QTableWidget::item:last {
-        border-right: none;
-    }
-
-    /* 鼠标悬停效果 */
-    QTableWidget::item:hover {
-        background-color: #f5f9ff;
-    }
-
-    /* 交替行颜色 */
-    QTableWidget::item:nth-child(even) {
-        background-color: #fafbfc;
-    }
-
-    QTableWidget::item:nth-child(odd) {
-        background-color: #ffffff;
-    }
-
-    /* 角部处理 */
-    QTableCornerButton::section {
-        background-color: #4f6c8b;
-        border-top-left-radius: 7px;
-        border: none;
-    }
-
-    /* 滚动条样式 */
-    QScrollBar:vertical {
-        border: none;
-        background-color: #f5f5f5;
-        width: 12px;
-        margin: 0px;
-        border-radius: 6px;
-    }
-
-    QScrollBar::handle:vertical {
-        background-color: #c0c0c0;
-        border-radius: 6px;
-        min-height: 20px;
-    }
-
-    QScrollBar::handle:vertical:hover {
-        background-color: #a0a0a0;
-    }
-
-    QScrollBar::add-line:vertical, QScrollBar::sub-line:vertical {
-        border: none;
-        background: none;
-    })";
-    ui->tableWidget_point->setStyleSheet(tableWidgetStyle);
+/**********************************************************************************/
+    ui->tableWidget_point->setStyleSheet(tableStyle);
 
     // 启用交替行颜色
     ui->tableWidget_point->setFont(QFont("Microsoft YaHei", 10, QFont::Normal)); // 增大字体
@@ -198,18 +94,17 @@ void MainWindow::setWidgetStyle()
     ui->tableWidget_point->setFocusPolicy(Qt::NoFocus);
 
     // 滚动条设置（由于设置了样式，可以保持隐藏或显示）
-    ui->tableWidget_point->setHorizontalScrollBarPolicy(Qt::ScrollBarAlwaysOff);
-    ui->tableWidget_point->setVerticalScrollBarPolicy(Qt::ScrollBarAlwaysOff); // 改为按需显示
+    // ui->tableWidget_point->setHorizontalScrollBarPolicy(Qt::ScrollBarAlwaysOff);
+    // ui->tableWidget_point->setVerticalScrollBarPolicy(Qt::ScrollBarAlwaysOff); // 改为按需显示
 
     // 设置只读模式
     ui->tableWidget_point->setEditTriggers(QAbstractItemView::NoEditTriggers);
 
     // 设置表格内容对齐方式
-    ui->tableWidget_point->setShowGrid(false); // 隐藏默认网格线，使用自定义边框
+    // ui->tableWidget_point->setShowGrid(false); // 隐藏默认网格线，使用自定义边框
 
 /**********************************************************************************/
-
-    ui->tableWidget_rect->setStyleSheet(tableWidgetStyle);
+    ui->tableWidget_rect->setStyleSheet(tableStyle);
 
     // 启用交替行颜色
     ui->tableWidget_rect->setFont(QFont("Microsoft YaHei", 10, QFont::Normal)); // 增大字体
@@ -238,18 +133,6 @@ void MainWindow::setWidgetStyle()
     ui->tableWidget_rect->setShowGrid(false); // 隐藏默认网格线，使用自定义边框
 
     // 输入框
-    QString lineStyle = "QLineEdit {"
-                        "    border: 2px solid #dcdcdc;"
-                        "    border-radius: 8px;"
-                        "    padding: 4px 6px;"  // 主要调整这个
-                        "    font-size: 14px;"
-                        "    background-color: white;"
-                        "    lineedit-password-character: 9679;"
-                        "}"
-                        "QLineEdit:focus {"
-                        "    border: 2px solid #8ab8ff;"
-                        "    background-color: #f8fdff;"
-                        "}";
     ui->lng_lineEdit->setStyleSheet(lineStyle);
     ui->lat_lineEdit->setStyleSheet(lineStyle);
     ui->city_name_lineEdit->setStyleSheet(lineStyle);
@@ -276,24 +159,7 @@ void MainWindow::setWidgetStyle()
     ui->lineEdit_company->setStyleSheet(lineStyle);
     ui->lineEdit_email->setStyleSheet(lineStyle);
 
-    // QGroupBox
-    QString groupBoxStyle = "QGroupBox {"
-        "    border: 2px solid #8ab8ff;"      // 蓝色边框
-        "    border-radius: 6px;"
-        "    margin-top: 1ex;"
-        "    padding: 10px 15px;"
-        "    background-color: #f8fdff;"      // 浅蓝背景
-        "}"
-        "QGroupBox::title {"
-        "    subcontrol-origin: margin;"
-        "    subcontrol-position: top left;"
-        "    left: 10px;"
-        "    padding: 0 8px;"
-        "    background-color: #8ab8ff;"      // 标题背景
-        "    color: white;"                   // 标题文字颜色
-        "    border-radius: 3px;"
-        "    font-weight: bold;"
-        "}";
+
     ui->groupBox->setStyleSheet(groupBoxStyle);
     ui->groupBox_2->setStyleSheet(groupBoxStyle);
     ui->groupBox_3->setStyleSheet(groupBoxStyle);
@@ -305,11 +171,7 @@ void MainWindow::setWidgetStyle()
     ui->groupBox_coord_transform_2->setStyleSheet(groupBoxStyle);
     ui->groupBox_preview_file_content->setStyleSheet(groupBoxStyle);
 
-    // label样式
-    QString labelStyle = "font-size: 14px;"
-                         "font-weight: 500;"
-                         "color: #666666;"
-                         "background-color: #f8fdff;";
+
     ui->label->setStyleSheet(labelStyle);
     ui->label_2->setStyleSheet(labelStyle);
     ui->label_3->setStyleSheet(labelStyle);
@@ -327,59 +189,27 @@ void MainWindow::setWidgetStyle()
     ui->label_12->setStyleSheet(labelStyle);
     ui->label_13->setStyleSheet(labelStyle);
 
-    QString labelWhiteStyle = "font-size: 18px;"
-                         "font-weight: 500;"
-                         "color: #666666;"
-                         "background-color: white;";
+
 
     ui->label_target_file->setStyleSheet(labelWhiteStyle);
 
-    // pushbutton样式
-    QString pushbuttonStyle = "QPushButton {"
-                              "    border-radius: 8px;"
-                              "    background-color: #8ab8ff;"
-                              "    color: white;"
-                              "    font-size: 16px;"
-                              "font-weight: bold;"
-                              "}"
-                              "QPushButton:hover {"
-                              "    background-color: #6ca0ff;"
-                              "}";
-    ui->btmyposion->setStyleSheet(pushbuttonStyle);
-    ui->btdrawRect->setStyleSheet(pushbuttonStyle);
-    ui->position_pushButton->setStyleSheet(pushbuttonStyle);
-    ui->citi_name_pushButton->setStyleSheet(pushbuttonStyle);
-    ui->pushButton_2->setStyleSheet(pushbuttonStyle);
-    ui->lng_lat_pushButton->setStyleSheet(pushbuttonStyle);
-    ui->pushButton_minimize->setStyleSheet(pushbuttonStyle);
-    ui->pushButton_fullsize->setStyleSheet(pushbuttonStyle);
-    ui->pushButton_exit->setStyleSheet(pushbuttonStyle);
-    ui->pushButton_calculate->setStyleSheet(pushbuttonStyle);
-    ui->pushButton_import_file->setStyleSheet(pushbuttonStyle);
-    ui->pushButton_select_target_file->setStyleSheet(pushbuttonStyle);
-    ui->pushButton_preview->setStyleSheet(pushbuttonStyle);
-    ui->pushButton_data_export->setStyleSheet(pushbuttonStyle);
-    ui->pushButton_cancel->setStyleSheet(pushbuttonStyle);
-    ui->pushButton_save->setStyleSheet(pushbuttonStyle);
 
-    //QCheckBox样式
-    QString checkBoxStyle = "QCheckBox {"
-                            "    spacing: 6px;"
-                            "    color: #333333;"
-                            "    font-size: 14px;"
-                            "    background-color: #f8fdff;"  // 设置整体背景色
-                            "}"
-                            "QCheckBox::indicator {"
-                            "    width: 22px;"
-                            "    height: 22px;"
-                            "    border: 2px solid #dcdcdc;"
-                            "    border-radius: 11px;"
-                            "    background-color: transparent;"  // 改为透明，不使用白色
-                            "}"
-                            "QCheckBox::indicator:checked {"
-                            "    background-color: #8ab8ff;"
-                            "    border: 2px solid #8ab8ff;"
-                            "}";
+    ui->btmyposion->setStyleSheet(bt_style);
+    ui->btdrawRect->setStyleSheet(bt_style);
+    ui->position_pushButton->setStyleSheet(bt_style);
+    ui->citi_name_pushButton->setStyleSheet(bt_style);
+    ui->pushButton_2->setStyleSheet(bt_style);
+    ui->lng_lat_pushButton->setStyleSheet(bt_style);
+    ui->pushButton_calculate->setStyleSheet(bt_style);
+    ui->pushButton_import_file->setStyleSheet(bt_style);
+    ui->pushButton_select_target_file->setStyleSheet(bt_style);
+    ui->pushButton_preview->setStyleSheet(bt_style);
+    ui->pushButton_data_export->setStyleSheet(bt_style);
+    ui->pushButton_cancel->setStyleSheet(bt_style);
+    ui->pushButton_save->setStyleSheet(bt_style);
+    ui->pushButton_close_widget->setStyleSheet(bt_style);
+
+
     ui->grag_checkBox->setStyleSheet(checkBoxStyle);
     ui->Inertia_checkBox->setStyleSheet(checkBoxStyle);
     ui->Keyboard_checkBox->setStyleSheet(checkBoxStyle);
@@ -449,47 +279,7 @@ void MainWindow::setWidgetStyle()
         "    background-color: #e9ecef;"
         "}"
         );
-    // QComboBox美化
-    QString comboBoxStyle = "QComboBox {"
-                            "    border: 2px solid #dcdcdc;"
-                            "    border-radius: 4px;"
-                            "    padding: 6px 10px;"
-                            "    background-color: white;"
-                            "    color: #333333;"
-                            "    font-size: 14px;"
-                            "}"
-                            "QComboBox:hover { border: 2px solid #8ab8ff; }"
-                            "QComboBox:focus { border: 2px solid #8ab8ff; background-color: #f8fdff; }"
 
-                            "QComboBox QAbstractItemView {"
-                            "    border: 1px solid #dcdcdc;"
-                            "    border-radius: 6px;"
-                            "    background-color: white;"
-                            "    selection-background-color: #8ab8ff;"
-                            "    selection-color: white;"
-                            "    outline: 0;"
-                            "    margin: 2px 0px;"
-                            "}"
-                            "QComboBox QAbstractItemView::item {"
-                            "    height: 32px;"
-                            "    padding: 6px 12px;"
-                            "    border-bottom: 1px solid #f8f8f8;"
-                            "    color: #333333;"
-                            "    font-size: 14px;"
-                            "}"
-                            "QComboBox QAbstractItemView::item:hover {"
-                            "    background-color: #f0f8ff;"
-                            "    border-radius: 3px;"
-                            "}"
-                            "QComboBox QAbstractItemView::item:selected {"
-                            "    background-color: #8ab8ff;"
-                            "    color: white;"
-                            "    border-radius: 3px;"
-                            "    margin: 1px 2px;"
-                            "}"
-                            "QComboBox QAbstractItemView::item:last {"
-                            "    border-bottom: none;"
-                            "}";
     ui->comboBox_coord_transform_1->setStyleSheet(comboBoxStyle);
     ui->comboBox_coord_transform_2->setStyleSheet(comboBoxStyle);
     ui->comboBox_coord_transform_3->setStyleSheet(comboBoxStyle);
@@ -498,19 +288,64 @@ void MainWindow::setWidgetStyle()
 void MainWindow::createconnect()
 {
     /* action */
+    // 常用功能
+    connect(ui->action1_common_func, &QAction::triggered,
+            this, [this](){
+                ui->func_widget->show();
+                ui->tabWidget->setCurrentWidget(ui->tab);
+            });
     // 矿产信息
     connect(ui->actiontab_widget, &QAction::triggered,
             this, [this](){
-                if(num==true) {
-                    ui->func_widget->show();
-                    ui->tabWidget->setCurrentIndex(1);
-                    num = false;
-                }else if(num==false) {
-                    ui->func_widget->hide();
-                    num=true;
-                }
+                ui->func_widget->show();
+                ui->tabWidget->setCurrentWidget(ui->tab_2);
             });
-    //回收站
+
+    // 生态红线
+    connect(ui->action_red_line, &QAction::triggered,
+            this, [this](){
+                ui->func_widget->show();
+                ui->tabWidget->setCurrentWidget(ui->tab_2);
+            });
+
+
+    // 井场信息
+    connect(ui->action1_wellsite_info, &QAction::triggered,
+            this, [this](){
+                ui->func_widget->show();
+                ui->tabWidget->setCurrentWidget(ui->tab_2);
+            });
+
+
+
+    // 坐标转换
+    connect(ui->actioncoord_transform, &QAction::triggered,
+            this, [this](){
+                ui->func_widget->show();
+                ui->tabWidget->setCurrentWidget(ui->tab_3);
+            });
+    // 文件导入
+    connect(ui->action1_input_file, &QAction::triggered,
+            this, [this](){
+                ui->func_widget->show();
+                ui->tabWidget->setCurrentWidget(ui->tab_4);
+            });
+
+    // 定位
+    connect(ui->action1_position, &QAction::triggered,
+            this, [this](){
+                ui->func_widget->show();
+                ui->tabWidget->setCurrentWidget(ui->tab);
+            });
+
+    // 设置
+    connect(ui->action1_setting, &QAction::triggered,
+            this, [this](){
+                ui->func_widget->show();
+                ui->tabWidget->setCurrentWidget(ui->tab_5);
+            });
+
+    // 回收站
     connect(ui->action,&QAction::triggered,this,[this](){
         m_RecycleBin->show();
 
@@ -585,24 +420,12 @@ void MainWindow::createconnect()
 
     // 网络断开
     connect(m_network.get(),&Network::net_disconnect,this,[this](){
-        QPixmap pixmap2(":/image/images/net_disconnect.png"); // 资源路径
-        QPixmap scaledPixmap2 = pixmap2.scaled(
-            ui->net_status->size(),       // 目标大小
-            Qt::KeepAspectRatio,      // 保持纵横比
-            Qt::SmoothTransformation  // 平滑缩放（高质量）
-            );
-        ui->net_status->setPixmap(scaledPixmap2);
+        this->setWindowTitle("井场勘查信息化平台-V1.0   服务器连接已断开X");
     });
 
     // 网络连接
     connect(m_network.get(),&Network::net_connect,this,[this](){
-        QPixmap pixmap2(":/image/images/net_connect.png"); // 资源路径
-        QPixmap scaledPixmap2 = pixmap2.scaled(
-            ui->net_status->size(),       // 目标大小
-            Qt::KeepAspectRatio,      // 保持纵横比
-            Qt::SmoothTransformation
-            );
-        ui->net_status->setPixmap(scaledPixmap2);
+        this->setWindowTitle("井场勘查信息化平台-V1.0   已连接到服务器√");
     });
 
     // 处理单点回传数据---客户端显示
@@ -894,6 +717,10 @@ void MainWindow::onPositionUpdated(const QGeoPositionInfo &info)
 // 根据经纬度跳转
 void MainWindow::on_lng_lat_pushButton_clicked()
 {
+    if(ui->lng_lineEdit->text().isEmpty()||ui->lat_lineEdit->text().isEmpty()) {
+        noticeWindow("输入框不可为空哦~");
+        return;
+    }
     double lng = ui->lng_lineEdit->text().toDouble();
     double lat = ui->lat_lineEdit->text().toDouble();
     if(lng<73||lng>135)
@@ -912,7 +739,10 @@ void MainWindow::on_lng_lat_pushButton_clicked()
 void MainWindow::on_citi_name_pushButton_clicked()
 {
     QString cityname = ui->city_name_lineEdit->text();
-    qDebug()<<cityname;
+    if(cityname.isEmpty()) {
+        noticeWindow("输入框不可为空哦~");
+        return;
+    }
     emit citynameCoordinate(cityname);
 }
 
@@ -924,7 +754,7 @@ void MainWindow::on_btdrawRect_clicked()
         ui->lineEdit_nelng->text().isEmpty()||
         ui->lineEdit_nelat->text().isEmpty()||
         ui->lineEdit_rectremark->text().isEmpty()) {
-        QMessageBox::information(this, "information", "输入框不可为空!");
+        noticeWindow("输入框不可为空哦~");
         return;
     }
     double swlng = ui->lineEdit_swlng->text().toDouble();
@@ -987,17 +817,28 @@ void MainWindow::displayPoint(const struct st_point point)
     // 添加操作button - 使用索引4，因为我们已有0-3列的数据
     QPushButton * check_button = new QPushButton("查看", ui->tableWidget_point);
     check_button->setMinimumSize(50, 20);
+    check_button->setStyleSheet(bt_style);
     ui->tableWidget_point->setCellWidget(row, 4, check_button);  // 使用正确的列索引
+    QString details =
+                        "id:"+QString::number(point.id)
+                        +"\n经度:"+QString::number(point.lng)
+                        +"\n纬度:"+QString::number(point.lat)
+                        +"\n海拔:"+QString::number(point.altitude)
+                        +"\n创建时间:"+point.date
+                        +"\n坐标系:"+point.coordinateSystem
+                        +"\n备注:"+point.remark;
+    check_button->setToolTip(details);
     // 操作，将重心移动到这个点上
     connect(check_button,&QPushButton::clicked,this,[=](){
         emit moveCentor(lng,lat);
         m_doc->show();
-        m_doc->showPointData(point.id,point.lng,point.lat,point.remark);
+        m_doc->showPointData(details);
         m_doc->move(QCursor::pos());
     });
 
     QPushButton * del_button = new QPushButton("删除", ui->tableWidget_point);
     del_button->setMinimumSize(50, 20);
+    del_button->setStyleSheet(bt_style);
     ui->tableWidget_point->setCellWidget(row, 5, del_button);  // 使用正确的列索引
     //删除操作，先移动中心到这个点上，再使用messagebox确认是否删除
     connect(del_button,&QPushButton::clicked,this,[this,point](){
@@ -1059,17 +900,28 @@ void MainWindow::displayRect(const struct st_rect rect)
     // 添加操作button - 使用索引4，因为我们已有0-3列的数据
     QPushButton * check_button = new QPushButton("查看", ui->tableWidget_rect);
     check_button->setMinimumSize(50, 20);
+    check_button->setStyleSheet(bt_style);
     ui->tableWidget_rect->setCellWidget(row, 6, check_button);  // 使用正确的列索引
+    QString details =
+                        "id:"+QString::number(rect.id)
+                        +"\n西北点经纬度:"+QString::number(rect.swlng)+"、"+QString::number(rect.swlat)
+                        +"\n东南点经纬度:"+QString::number(rect.nelat)+"、"+QString::number(rect.nelat)
+                        +"\n海拔:"+QString::number(rect.altitude)
+                        +"\n创建时间:"+rect.date
+                        +"\n坐标系:"+rect.coordinateSystem
+                        +"\n备注:"+rect.remark;
+    check_button->setToolTip(details);
     // 查看操作，将重心移动到这个点上
     connect(check_button,&QPushButton::clicked,this,[=](){
         emit moveCentor(lng,lat);
         m_doc->show();
-        m_doc->showRectData(rect.id,rect.swlng,rect.swlat,rect.nelng,rect.nelat,rect.remark);
+        m_doc->showRectData(details);
         m_doc->move(QCursor::pos());
     });
 
     QPushButton * del_button = new QPushButton("删除", ui->tableWidget_rect);
     del_button->setMinimumSize(50, 20);
+    del_button->setStyleSheet(bt_style);
     ui->tableWidget_rect->setCellWidget(row, 7, del_button);  // 使用正确的列索引
     //删除操作，先移动中心到这个点上，再使用messagebox确认是否删除
     connect(del_button,&QPushButton::clicked,this,[=](){
@@ -1100,13 +952,14 @@ void MainWindow::removeRect(const struct st_rect rect)
 void MainWindow::on_pushButton_2_clicked()
 {
     if(ui->lineEdit_clickgetlng->text().isEmpty()||ui->lineEdit_clickgetlat->text().isEmpty()){
-        // 警告输入框为空
+
+        noticeWindow("输入框不可为空哦~");
     }
     else{
         double lng = ui->lineEdit_clickgetlng->text().toDouble();
         double lat = ui->lineEdit_clickgetlat->text().toDouble();
         QString remark = ui->lineEdit_remark->text();// 备注信息
-        // 将标点发送给服务器
+
         st_point point;
         point.lng = lng;
         point.lat = lat;
@@ -1120,40 +973,11 @@ void MainWindow::on_pushButton_2_clicked()
 void MainWindow::on_position_pushButton_clicked()
 {
     QString cityname = ui->position_lineEdit->text();
-    qDebug()<<cityname;
-    emit citynameCoordinate(cityname);
-}
-
-
-// 退出
-void MainWindow::on_pushButton_exit_clicked()
-{
-    qDebug()<<"客户端退出";
-    QJsonObject json;
-    json["type"] = "userExit";
-    json["username"] = m_network->Username();
-    emit e_sendJsonMessage(json);
-
-    this->close();
-}
-
-// 放大/缩小
-void MainWindow::on_pushButton_fullsize_clicked()
-{
-    if (this->isFullScreen()) {
-        this->showNormal();
-        ui->pushButton_fullsize->setText("放大");
-    } else {
-        this->showFullScreen();
-        ui->pushButton_fullsize->setText("缩小");
+    if(cityname.isEmpty()) {
+        noticeWindow("输入框不可为空哦~");
+        return;
     }
-}
-
-
-// 最小化
-void MainWindow::on_pushButton_minimize_clicked()
-{
-    this->showMinimized();
+    emit citynameCoordinate(cityname);
 }
 
 
@@ -1231,7 +1055,7 @@ void MainWindow::on_pushButton_calculate_clicked()
 // 打开文件
 void MainWindow::on_pushButton_select_target_file_clicked()
 {
-    QString filePath = QFileDialog::getOpenFileName(this, "Please select file", "", "Image (*.csv *.txt)");
+    QString filePath = QFileDialog::getOpenFileName(this, "Please select file", "", "Image (*.csv *.txt *kml *ovkml)");
     ui->lineEdit_target_file->setText(filePath);
 }
 
@@ -1239,24 +1063,26 @@ void MainWindow::on_pushButton_select_target_file_clicked()
 void MainWindow::on_pushButton_preview_clicked()
 {
     QString filePath = ui->lineEdit_target_file->text();
-    QFile file(filePath);
-    if (!file.open(QIODevice::ReadOnly | QIODevice::Text)) {
-        qDebug() << "无法打开文件:" << file.errorString();
-        noticeWindow("打开文件失败!");
-        return;
-    }
-    noticeWindow("打开文件成功");
-    QTextStream in(&file);
-    QString content = in.readAll();
+    QString content = m_parsefile->previewFile(filePath);
+    // QFile file(filePath);
+    // if (!file.open(QIODevice::ReadOnly | QIODevice::Text)) {
+    //     qDebug() << "无法打开文件:" << file.errorString();
+    //     noticeWindow("打开文件失败!");
+    //     return;
+    // }
+    // noticeWindow("打开文件成功");
+    // QTextStream in(&file);
+    // QString content = in.readAll();
     ui->plainTextEdit_preview_content->clear();
     ui->plainTextEdit_preview_content->insertPlainText(content);
-    file.close();
+    // file.close();
 }
 
 // 导入文件
 void MainWindow::on_pushButton_import_file_clicked()
 {
     QString filePath = ui->lineEdit_target_file->text();
+    // m_parsefile.openFile(filePath);
     QFile file(filePath);
     if (!file.open(QIODevice::ReadOnly | QIODevice::Text)) {
         qDebug() << "无法打开文件:" << file.errorString();
@@ -1432,10 +1258,8 @@ void MainWindow::on_pushButton_save_clicked()
     emit e_updataUserData(newusername,newpw,newphonenum,newcompany,newemail);
 }
 
-
-
-
-
-
-
+void MainWindow::on_pushButton_close_widget_clicked()
+{
+    ui->func_widget->hide();
+}
 

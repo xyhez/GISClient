@@ -9,17 +9,23 @@ Network::~Network()
     if(m_socket != nullptr) {
         delete m_socket;
     }
-    if(m_reconnectTimer != nullptr) {
-        delete m_reconnectTimer;
-    }
+    // if(m_reconnectTimer != nullptr) {
+    //     delete m_reconnectTimer;
+    // }
+    // if(keepLiverTimer != nullptr) {
+    //     delete keepLiverTimer;
+    // }
 }
 
 void Network::start() {
     m_socket = new QTcpSocket(this);
     m_reconnectTimer = new QTimer(this);
+    keepLiverTimer = new QTimer(this);
     // 构造函数
     m_reconnectTimer->setInterval(RECONNECT_MS);
-    m_reconnectTimer->setSingleShot(false);
+    // m_reconnectTimer->setSingleShot(false);
+
+    keepLiverTimer->setInterval(KEEPLIVE_MS);
 
     createConnect();
 
@@ -48,16 +54,22 @@ void Network::createConnect()
         qDebug() << "已连接服务器";
         emit net_connect();
         m_reconnectTimer->stop();
+        keepLiverTimer->start();
     });
     connect(m_socket, &QTcpSocket::disconnected, this, [this](){
         qDebug() << "服务器连接断开";
         emit net_disconnect();
-        if (!m_userClosed)
+        if (!m_userClosed) {
             m_reconnectTimer->start();
+            keepLiverTimer->stop();
+        }
     });
 
     connect(m_reconnectTimer, &QTimer::timeout,
             this, &Network::doReconnect);
+
+    connect(keepLiverTimer,&QTimer::timeout,
+            this,&Network::keepaLive);
 
     // 检测服务器是否回复了数据
     connect(m_socket, &QTcpSocket::readyRead, this, [this]()
@@ -84,6 +96,13 @@ void Network::createConnect()
 void Network::connectToNet(QString ip,uint port)
 {
     m_socket->connectToHost(QHostAddress(ip),port);
+}
+
+// 长连接
+void Network::keepaLive() {
+    QJsonObject json;
+    json["type"] = "keepalive";
+    sendJsonMessage(json);
 }
 
 // 解析报文
@@ -310,7 +329,10 @@ void Network::handle_pleaseExit(const QJsonObject &jsonObj) {
     emit e_forceClose();
 }
 
-
+// 处理回复的心跳包
+void Network::handle_keepalive(const QJsonObject &) {
+    qDebug()<<"已收到回复的心跳包";
+}
 
 
 // 发送校验登录
@@ -325,6 +347,8 @@ void Network::checkLogin(QString username,QString pw,QString authcode, QString c
     json["compulsory"] = compulsory;    // 是否强制登录
     sendJsonMessage(json);
 }
+
+
 
 // 发送校验注册
 void Network::checkRegister(QString username,QString pw,QString phnum,QString company,QString email)

@@ -44,6 +44,8 @@ list(APPEND PROJECT_SOURCES
     RecycleBin.ui
     CoordinateConverter.h
     CoordinateConverter.cpp
+    parsefile.h
+    parsefile.cpp
     ${RESOURCE_FILES}   # <-- 资源对象加进来
 )
 

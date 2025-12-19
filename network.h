@@ -43,28 +43,56 @@ enum class AddDataResult
 
 struct st_point
 {
-    QString username = "-1";
+    QString username = "NALL";
     int id;
-    QString coordinateSystem = "BD-09";
+    QString coordinateSystem = "NALL";
     double lng;
     double lat;
-    QString type;
-    QString remark = "blank";
-    QString date;
+    double altitude = 0;
+    QString type = "NALL";
+    QString remark = "NALL";
+    QString date = "NALL";
+
+    void clear() {
+        username = "NALL";
+        id = 0;
+        coordinateSystem = "NALL";
+        lng = 0;
+        lat = 0;
+        altitude = -0;
+        type = "NALL";
+        remark = "NALL";
+        date = "NALL";
+    }
 };
 
 struct st_rect
 {
-    QString username = "-1";
+    QString username = "NALL";
     int id;
-    QString coordinateSystem = "BD-09";
+    QString coordinateSystem = "NALL";
     double swlng;
     double swlat;
     double nelng;
     double nelat;
+    double altitude = 0;
     QString type;
-    QString remark = "blank";
+    QString remark = "NALL";
     QString date;
+
+    void clear() {
+        username = "NALL";
+        id = 0;
+        coordinateSystem = "NALL";
+        swlng = 0;
+        swlat = 0;
+        nelng = 0;
+        nelat = 0;
+        altitude = 0;
+        type = "NALL";
+        remark = "NALL";
+        date = "NALL";
+    }
 };
 
 struct st_user
@@ -131,7 +159,7 @@ public:
     // 删除矩形数据
     void removeRectData(st_rect);
 
-    /****************处理服务器返回的确认报文*********************/
+/*********************处理服务器返回的确认报文**************************/
     // 处理登录结果
     void handle_LoginResult(const QJsonObject &);
 
@@ -159,6 +187,9 @@ public:
     // 强制退出
     void handle_pleaseExit(const QJsonObject &);
 
+    // 接收回复的心跳包
+    void handle_keepalive(const QJsonObject &);
+
     /*****************用户信息***************/
     // 获取用户信息
     QString Username();
@@ -182,6 +213,9 @@ public:
 
     // 更改用户信息
     void updataUserData(QString,QString,QString,QString,QString);
+
+private:
+    void keepaLive();
 
 
 
@@ -232,7 +266,11 @@ private:
     // 设置定时器，重连的时候用
     QTimer* m_reconnectTimer = nullptr;
     bool        m_userClosed = false;         // 想停的时候置true
-    const int RECONNECT_MS = 1000;            // 固定3 s
+    const int RECONNECT_MS = 3000;            // 固定3 s
+
+    // 长连接定时器
+    QTimer* keepLiverTimer = nullptr;
+    const int KEEPLIVE_MS = 30000;
 
     // 当前用户信息
     struct st_user user;
@@ -255,7 +293,8 @@ private:
         {"removeRectResult",[this](const QJsonObject &o){ handle_removeRectResult(o); }},
         {"updataUserResult",[this](const QJsonObject &o){ handle_updataUserResult(o); }},
         {"historyData",[this](const QJsonObject &o){handle_getHistoryData(o);}},
-        {"pleaseExit",[this](const QJsonObject &o){handle_pleaseExit(o);}}
+        {"pleaseExit",[this](const QJsonObject &o){handle_pleaseExit(o);}},
+        {"keepaliveResult",[this](const QJsonObject &o){handle_keepalive(o);}}
         // 新增更多
     };
 

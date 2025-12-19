@@ -6,8 +6,8 @@
    <rect>
     <x>0</x>
     <y>0</y>
-    <width>1509</width>
-    <height>1050</height>
+    <width>1582</width>
+    <height>1126</height>
    </rect>
   </property>
   <property name="windowTitle">
@@ -19,128 +19,45 @@
   <widget class="QWidget" name="centralwidget">
    <layout class="QVBoxLayout" name="verticalLayout_4">
     <item>
-     <widget class="QWidget" name="widget" native="true">
-      <property name="minimumSize">
-       <size>
-        <width>0</width>
-        <height>50</height>
-       </size>
-      </property>
-      <layout class="QHBoxLayout" name="horizontalLayout_12">
-       <item>
-        <widget class="QLabel" name="label_icon">
-         <property name="minimumSize">
-          <size>
-           <width>50</width>
-           <height>50</height>
-          </size>
-         </property>
-         <property name="text">
-          <string>app_icon</string>
-         </property>
-        </widget>
-       </item>
-       <item>
-        <widget class="QLabel" name="label_appname">
-         <property name="styleSheet">
-          <string notr="true">color: rgb(0, 0, 0);
-font: 700 22pt &quot;Microsoft YaHei UI&quot;;</string>
-         </property>
-         <property name="text">
-          <string>GIS定位作业系统</string>
-         </property>
-        </widget>
-       </item>
-       <item>
-        <widget class="QLabel" name="label_14">
-         <property name="styleSheet">
-          <string notr="true">color: rgb(0, 0, 0);
-font: 700 16pt &quot;Microsoft YaHei UI&quot;;</string>
-         </property>
-         <property name="text">
-          <string>网络状态:</string>
-         </property>
-        </widget>
-       </item>
-       <item>
-        <widget class="QLabel" name="net_status">
-         <property name="minimumSize">
-          <size>
-           <width>50</width>
-           <height>50</height>
-          </size>
-         </property>
-         <property name="text">
-          <string>net_status</string>
-         </property>
-        </widget>
-       </item>
-       <item>
-        <spacer name="horizontalSpacer_5">
-         <property name="orientation">
-          <enum>Qt::Horizontal</enum>
-         </property>
-         <property name="sizeHint" stdset="0">
-          <size>
-           <width>847</width>
-           <height>20</height>
-          </size>
-         </property>
-        </spacer>
-       </item>
-       <item>
-        <widget class="QPushButton" name="pushButton_minimize">
-         <property name="minimumSize">
-          <size>
-           <width>100</width>
-           <height>30</height>
-          </size>
-         </property>
-         <property name="text">
-          <string>最小化</string>
-         </property>
-        </widget>
-       </item>
-       <item>
-        <widget class="QPushButton" name="pushButton_fullsize">
-         <property name="minimumSize">
-          <size>
-           <width>100</width>
-           <height>30</height>
-          </size>
-         </property>
-         <property name="text">
-          <string>放大</string>
-         </property>
-        </widget>
-       </item>
-       <item>
-        <widget class="QPushButton" name="pushButton_exit">
-         <property name="minimumSize">
-          <size>
-           <width>100</width>
-           <height>30</height>
-          </size>
-         </property>
-         <property name="text">
-          <string>退出</string>
-         </property>
-        </widget>
-       </item>
-      </layout>
-     </widget>
-    </item>
-    <item>
      <layout class="QHBoxLayout" name="horizontalLayout" stretch="0,10">
       <item>
        <widget class="QWidget" name="func_widget" native="true">
         <layout class="QVBoxLayout" name="verticalLayout_2">
          <item>
-          <widget class="QPushButton" name="pushButton">
-           <property name="text">
-            <string>PushButton</string>
-           </property>
-          </widget>
+          <layout class="QHBoxLayout" name="horizontalLayout_12">
+           <item>
+            <spacer name="horizontalSpacer_16">
+             <property name="orientation">
+              <enum>Qt::Horizontal</enum>
+             </property>
+             <property name="sizeType">
+              <enum>QSizePolicy::Maximum</enum>
+             </property>
+             <property name="sizeHint" stdset="0">
+              <size>
+               <width>497</width>
+               <height>17</height>
+              </size>
+             </property>
+            </spacer>
+           </item>
+           <item>
+            <widget class="QPushButton" name="pushButton_close_widget">
+             <property name="minimumSize">
+              <size>
+               <width>50</width>
+               <height>20</height>
+              </size>
+             </property>
+             <property name="toolTip">
+              <string>关闭</string>
+             </property>
+             <property name="text">
+              <string>X</string>
+             </property>
+            </widget>
+           </item>
+          </layout>
          </item>
          <item>
           <widget class="QTabWidget" name="tabWidget">
@@ -151,7 +68,7 @@ font: 700 16pt &quot;Microsoft YaHei UI&quot;;</string>
             </size>
            </property>
            <property name="currentIndex">
-            <number>3</number>
+            <number>0</number>
            </property>
            <widget class="QWidget" name="tab">
             <attribute name="title">
@@ -439,6 +356,9 @@ font: 700 16pt &quot;Microsoft YaHei UI&quot;;</string>
                       <height>16777215</height>
                      </size>
                     </property>
+                    <property name="whatsThis">
+                     <string>定位</string>
+                    </property>
                     <property name="text">
                      <string>定位</string>
                     </property>
@@ -478,6 +398,9 @@ font: 700 16pt &quot;Microsoft YaHei UI&quot;;</string>
                   </item>
                   <item>
                    <widget class="QCheckBox" name="checkBox_clickgetcoord">
+                    <property name="toolTip">
+                     <string>勾选此复选框捕获指定点的坐标</string>
+                    </property>
                     <property name="text">
                      <string>点击获取坐标</string>
                     </property>
@@ -516,6 +439,9 @@ font: 700 16pt &quot;Microsoft YaHei UI&quot;;</string>
                       <width>100</width>
                       <height>16777215</height>
                      </size>
+                    </property>
+                    <property name="toolTip">
+                     <string>标记坐标值为输入框中的点</string>
                     </property>
                     <property name="text">
                      <string>标记点</string>
@@ -628,6 +554,9 @@ font: 700 16pt &quot;Microsoft YaHei UI&quot;;</string>
                       <height>16777215</height>
                      </size>
                     </property>
+                    <property name="toolTip">
+                     <string>根据对角点绘制矩形</string>
+                    </property>
                     <property name="text">
                      <string>绘制</string>
                     </property>
@@ -679,6 +608,12 @@ font: 700 16pt &quot;Microsoft YaHei UI&quot;;</string>
                    <width>100</width>
                    <height>16777215</height>
                   </size>
+                 </property>
+                 <property name="toolTip">
+                  <string>GPS定位功能</string>
+                 </property>
+                 <property name="whatsThis">
+                  <string/>
                  </property>
                  <property name="text">
                   <string>定位</string>
@@ -1199,8 +1134,167 @@ font: 700 16pt &quot;Microsoft YaHei UI&quot;;</string>
              <item>
               <widget class="QGroupBox" name="groupBox_coord_transform_2">
                <property name="title">
-                <string>转换说明</string>
+                <string>批量转换</string>
                </property>
+               <widget class="QWidget" name="layoutWidget">
+                <property name="geometry">
+                 <rect>
+                  <x>20</x>
+                  <y>50</y>
+                  <width>421</width>
+                  <height>181</height>
+                 </rect>
+                </property>
+                <layout class="QVBoxLayout" name="verticalLayout_14">
+                 <item>
+                  <layout class="QHBoxLayout" name="horizontalLayout_19">
+                   <item>
+                    <widget class="QLabel" name="label_15">
+                     <property name="minimumSize">
+                      <size>
+                       <width>70</width>
+                       <height>0</height>
+                      </size>
+                     </property>
+                     <property name="maximumSize">
+                      <size>
+                       <width>70</width>
+                       <height>16777215</height>
+                      </size>
+                     </property>
+                     <property name="text">
+                      <string>源文件：</string>
+                     </property>
+                    </widget>
+                   </item>
+                   <item>
+                    <widget class="QLineEdit" name="lineEdit">
+                     <property name="placeholderText">
+                      <string>文件路径</string>
+                     </property>
+                    </widget>
+                   </item>
+                   <item>
+                    <widget class="QPushButton" name="pushButton_4">
+                     <property name="minimumSize">
+                      <size>
+                       <width>100</width>
+                       <height>0</height>
+                      </size>
+                     </property>
+                     <property name="maximumSize">
+                      <size>
+                       <width>100</width>
+                       <height>16777215</height>
+                      </size>
+                     </property>
+                     <property name="text">
+                      <string>选择文件</string>
+                     </property>
+                    </widget>
+                   </item>
+                  </layout>
+                 </item>
+                 <item>
+                  <layout class="QHBoxLayout" name="horizontalLayout_20">
+                   <item>
+                    <widget class="QLabel" name="label_16">
+                     <property name="minimumSize">
+                      <size>
+                       <width>70</width>
+                       <height>0</height>
+                      </size>
+                     </property>
+                     <property name="maximumSize">
+                      <size>
+                       <width>70</width>
+                       <height>16777215</height>
+                      </size>
+                     </property>
+                     <property name="text">
+                      <string>目标文件：</string>
+                     </property>
+                    </widget>
+                   </item>
+                   <item>
+                    <widget class="QLineEdit" name="lineEdit_2">
+                     <property name="placeholderText">
+                      <string>目标文件名</string>
+                     </property>
+                    </widget>
+                   </item>
+                   <item>
+                    <spacer name="horizontalSpacer_8">
+                     <property name="orientation">
+                      <enum>Qt::Horizontal</enum>
+                     </property>
+                     <property name="sizeType">
+                      <enum>QSizePolicy::Fixed</enum>
+                     </property>
+                     <property name="sizeHint" stdset="0">
+                      <size>
+                       <width>100</width>
+                       <height>0</height>
+                      </size>
+                     </property>
+                    </spacer>
+                   </item>
+                  </layout>
+                 </item>
+                </layout>
+               </widget>
+               <widget class="QWidget" name="layoutWidget">
+                <property name="geometry">
+                 <rect>
+                  <x>60</x>
+                  <y>360</y>
+                  <width>208</width>
+                  <height>25</height>
+                 </rect>
+                </property>
+                <layout class="QHBoxLayout" name="horizontalLayout_21">
+                 <item>
+                  <spacer name="horizontalSpacer_9">
+                   <property name="orientation">
+                    <enum>Qt::Horizontal</enum>
+                   </property>
+                   <property name="sizeHint" stdset="0">
+                    <size>
+                     <width>40</width>
+                     <height>20</height>
+                    </size>
+                   </property>
+                  </spacer>
+                 </item>
+                 <item>
+                  <widget class="QPushButton" name="pushButton_5">
+                   <property name="text">
+                    <string>开始转换</string>
+                   </property>
+                  </widget>
+                 </item>
+                 <item>
+                  <spacer name="horizontalSpacer_15">
+                   <property name="orientation">
+                    <enum>Qt::Horizontal</enum>
+                   </property>
+                   <property name="sizeHint" stdset="0">
+                    <size>
+                     <width>40</width>
+                     <height>20</height>
+                    </size>
+                   </property>
+                  </spacer>
+                 </item>
+                 <item>
+                  <widget class="QLabel" name="label_17">
+                   <property name="text">
+                    <string>更多...</string>
+                   </property>
+                  </widget>
+                 </item>
+                </layout>
+               </widget>
               </widget>
              </item>
             </layout>
@@ -1514,18 +1608,20 @@ font: 700 16pt &quot;Microsoft YaHei UI&quot;;</string>
     <rect>
      <x>0</x>
      <y>0</y>
-     <width>1509</width>
-     <height>20</height>
+     <width>1582</width>
+     <height>21</height>
     </rect>
    </property>
    <widget class="QMenu" name="menu">
     <property name="title">
      <string>数据管理</string>
     </property>
+    <addaction name="action1_common_func"/>
     <addaction name="actiontab_widget"/>
-    <addaction name="actionshen"/>
-    <addaction name="action1"/>
+    <addaction name="action_red_line"/>
+    <addaction name="action1_wellsite_info"/>
     <addaction name="actioncoord_transform"/>
+    <addaction name="action1_input_file"/>
    </widget>
    <widget class="QMenu" name="menu_2">
     <property name="title">
@@ -1539,7 +1635,7 @@ font: 700 16pt &quot;Microsoft YaHei UI&quot;;</string>
     <property name="title">
      <string>导航服务</string>
     </property>
-    <addaction name="action1_3"/>
+    <addaction name="action1_position"/>
     <addaction name="action1_4"/>
     <addaction name="action1_5"/>
    </widget>
@@ -1586,9 +1682,8 @@ font: 700 16pt &quot;Microsoft YaHei UI&quot;;</string>
     <property name="title">
      <string>其他</string>
     </property>
-    <addaction name="action1_20"/>
+    <addaction name="action1_setting"/>
     <addaction name="action1_21"/>
-    <addaction name="action1_22"/>
     <addaction name="action"/>
    </widget>
    <addaction name="menu"/>
@@ -1606,12 +1701,12 @@ font: 700 16pt &quot;Microsoft YaHei UI&quot;;</string>
     <string>矿产信息</string>
    </property>
   </action>
-  <action name="actionshen">
+  <action name="action_red_line">
    <property name="text">
     <string>生态红线</string>
    </property>
   </action>
-  <action name="action1">
+  <action name="action1_wellsite_info">
    <property name="text">
     <string>井场信息</string>
    </property>
@@ -1639,7 +1734,7 @@ font: 700 16pt &quot;Microsoft YaHei UI&quot;;</string>
     <string>林业图</string>
    </property>
   </action>
-  <action name="action1_3">
+  <action name="action1_position">
    <property name="text">
     <string>定位服务</string>
    </property>
@@ -1724,12 +1819,12 @@ font: 700 16pt &quot;Microsoft YaHei UI&quot;;</string>
     <string>输出井场周围概况图</string>
    </property>
   </action>
-  <action name="action1_20">
+  <action name="action1_setting">
    <property name="text">
-    <string>个人设置</string>
+    <string>设置</string>
    </property>
    <property name="iconText">
-    <string>个人设置</string>
+    <string>设置</string>
    </property>
   </action>
   <action name="action1_21">
@@ -1745,6 +1840,19 @@ font: 700 16pt &quot;Microsoft YaHei UI&quot;;</string>
   <action name="action">
    <property name="text">
     <string>回收站</string>
+   </property>
+  </action>
+  <action name="action1_common_func">
+   <property name="text">
+    <string>常用功能</string>
+   </property>
+   <property name="iconText">
+    <string>常用功能</string>
+   </property>
+  </action>
+  <action name="action1_input_file">
+   <property name="text">
+    <string>文件导入</string>
    </property>
   </action>
  </widget>
